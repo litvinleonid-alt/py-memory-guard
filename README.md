@@ -1,6 +1,7 @@
 # py-memory-guard
 
 [![CI](https://github.com/litvinleonid-alt/py-memory-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/litvinleonid-alt/py-memory-guard/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/py-memory-guard.svg)](https://pypi.org/project/py-memory-guard/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
