@@ -8,6 +8,7 @@ from .guard import (
     start_guard,
     status_snapshot,
 )
+from .metrics import MemoryMetricsServer, format_prometheus_metrics
 from .patterns import (
     BoundedFileCache,
     BuildCallFinding,
@@ -17,7 +18,7 @@ from .patterns import (
     scan_uncached_builds,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "AlertLevel",
@@ -25,11 +26,13 @@ __all__ = [
     "BuildCallFinding",
     "CachedServiceFactory",
     "MemoryGuard",
+    "MemoryMetricsServer",
     "MemorySnapshot",
     "MemoryThresholds",
     "TkTimerGuard",
     "closing_images",
     "format_bytes",
+    "format_prometheus_metrics",
     "scan_uncached_builds",
     "start_guard",
     "status_snapshot",

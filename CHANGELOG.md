@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0] - 2026-12-31
+
+### Added
+- `MemoryMetricsServer` and `format_prometheus_metrics()` — zero-dependency HTTP server exposing Prometheus `/metrics` and JSON `/healthz` for headless services and containers.
+
+### Changed
+- Migrated `pyproject.toml` license metadata to PEP 639 (`license = "MIT"`).
+
 ## [1.0.0] - 2026-12-31
 
 ### Added

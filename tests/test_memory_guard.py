@@ -13,11 +13,13 @@ from py_memory_guard import (
     BoundedFileCache,
     CachedServiceFactory,
     MemoryGuard,
+    MemoryMetricsServer,
     MemorySnapshot,
     MemoryThresholds,
     TkTimerGuard,
     closing_images,
     format_bytes,
+    format_prometheus_metrics,
     scan_uncached_builds,
     status_snapshot,
 )
@@ -198,3 +200,26 @@ def test_scan_uncached_builds_and_cli(tmp_path: Path) -> None:
     assert cli_main(["scan", str(tmp_path), "--allow-file", "good_factory.py"]) == 1
     assert cli_main(["scan", str(tmp_path), "--allow-file", "good_factory.py", "--allow-file", "leaking_ui.py"]) == 0
     assert cli_main(["snapshot"]) == 0
+
+
+def test_prometheus_metrics_and_http_server() -> None:
+    import json
+    import urllib.request
+
+    snap = MemorySnapshot(1, 512 * MIB, 2048 * MIB, 42.5, AlertLevel.SOFT, time.time())
+    text = format_prometheus_metrics(snap)
+    assert "py_memory_guard_rss_bytes" in text
+    assert "py_memory_guard_alert_level 1" in text
+
+    with MemoryMetricsServer(host="127.0.0.1", port=0) as srv:
+        with urllib.request.urlopen(f"{srv.url}/metrics", timeout=5) as resp:
+            assert resp.status == 200
+            body = resp.read().decode("utf-8")
+            assert "py_memory_guard_rss_bytes" in body
+            assert "py_memory_guard_available_bytes" in body
+
+        with urllib.request.urlopen(f"{srv.url}/healthz", timeout=5) as resp:
+            assert resp.status == 200
+            payload = json.loads(resp.read().decode("utf-8"))
+            assert payload["rss_bytes"] > 0
+            assert payload["level"] in {"ok", "soft", "hard", "panic"}
