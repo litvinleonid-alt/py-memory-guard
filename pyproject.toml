@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "py-memory-guard"
+version = "1.0.0"
+description = "Runtime memory watchdog and 5-layer memory safety toolkit for long-running Python desktop, GUI, and API applications"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Leonid Litvin"}
+]
+keywords = [
+    "memory",
+    "watchdog",
+    "psutil",
+    "tkinter",
+    "memory-leak",
+    "google-api-python-client",
+    "reliability",
+    "monitoring",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "psutil>=5.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pillow>=10.0.0",
+]
+
+[project.scripts]
+py-memory-guard = "py_memory_guard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/litvinleonid-alt/py-memory-guard"
+Repository = "https://github.com/litvinleonid-alt/py-memory-guard"
+Issues = "https://github.com/litvinleonid-alt/py-memory-guard/issues"
+Changelog = "https://github.com/litvinleonid-alt/py-memory-guard/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
